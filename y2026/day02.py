@@ -12,7 +12,7 @@ def part1():
     pos = 0
     distance = 0
 
-    for letter in program.strip():
+    for letter in program:
         target = pattern.index(letter)
         steps = (target - pos) % len(pattern)
         if steps == 0:       
@@ -25,7 +25,28 @@ def part1():
 
 
 def part2():
-    return 0
+    program = lines[0]
+    pattern = "roygbv"
+    pos = 0
+    distance = 0
+
+    counter = {c: program.count(c) for c in pattern}
+
+    for _ in range(len(program)):
+        best_steps, best_target = 0, None
+        for target, color in enumerate(pattern):
+            if counter[color] == 0:
+                continue
+            steps = (target - pos) % len(pattern)
+            if steps == 0:
+                steps = len(pattern)
+            if steps > best_steps:
+                best_steps, best_target = steps, target
+        counter[pattern[best_target]] -= 1
+        distance += best_steps
+        pos = best_target
+
+    return distance
 
 if __name__ == "__main__":
     print()
